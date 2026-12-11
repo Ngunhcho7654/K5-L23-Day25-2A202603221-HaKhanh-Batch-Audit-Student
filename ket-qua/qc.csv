@@ -1,0 +1,61 @@
+lot,frame,box_id,class,lot_sha256,reviewer,code,level,note
+lo1,s01f29,p1,Cyclist,ee37f7f09e7d54a2748d806d3b7598a0270930ce6bbdda3a74340f3df01bdaec,P1,E6,nhe,"Bui cay ven duong, score=0.31"
+lo1,s01f29,p12,Cyclist,ee37f7f09e7d54a2748d806d3b7598a0270930ce6bbdda3a74340f3df01bdaec,P1,E6,nhe,"Tan cay/bui cay ven duong, score=0.29"
+lo1,s01f59,p27,Car,ee37f7f09e7d54a2748d806d3b7598a0270930ce6bbdda3a74340f3df01bdaec,P1,OK,,Xe Mercedes trang sau sua L-XY khop vi tri cam03
+lo1,s01f59,p33,Cyclist,ee37f7f09e7d54a2748d806d3b7598a0270930ce6bbdda3a74340f3df01bdaec,P1,E6,chinh,"Box ma tren dai bui cay phan cach, b-gz=0.48"
+lo1,s03f21,p15,Car,ee37f7f09e7d54a2748d806d3b7598a0270930ce6bbdda3a74340f3df01bdaec,P1,OK,,BMW trang o giao lo khop cum diem (npts=481) tren cam08
+lo1,s03f21,p22,Car,ee37f7f09e7d54a2748d806d3b7598a0270930ce6bbdda3a74340f3df01bdaec,P1,OK,,Xe 7 cho den chay ngang giao lo khop tren cam01
+lo1,s03f49,p10,Car,ee37f7f09e7d54a2748d806d3b7598a0270930ce6bbdda3a74340f3df01bdaec,P1,E6,nang,Box ma tren bui cay chi co 1 diem LiDAR
+lo1,s03f49,p26,Car,ee37f7f09e7d54a2748d806d3b7598a0270930ce6bbdda3a74340f3df01bdaec,P1,E6,chinh,Box ma tren hang rao cay xanh cam09
+lo1,s05f39,p6,Car,ee37f7f09e7d54a2748d806d3b7598a0270930ce6bbdda3a74340f3df01bdaec,P1,E6,chinh,"Box ma tren dai cay giua duong cam09, b-gz=0.70"
+lo1,s05f39,p14,Car,ee37f7f09e7d54a2748d806d3b7598a0270930ce6bbdda3a74340f3df01bdaec,P1,E6,nhe,Bui cay xa 32.6m tren cam06
+lo2,s01f05,p9,Car,95957e45fbb0c787a4900bff5ec1a036ae34fc434ee620de5edd202c0b9e6be6,P1,OK,,"Xe trang ben phai khop cam08, b-gz=0.10"
+lo2,s01f05,p13,Car,95957e45fbb0c787a4900bff5ec1a036ae34fc434ee620de5edd202c0b9e6be6,P1,OK,,"Xe xam o xa 49.6m khop cam03, b-gz=-0.09"
+lo2,s01f05,p19,Pedestrian,95957e45fbb0c787a4900bff5ec1a036ae34fc434ee620de5edd202c0b9e6be6,P1,E6,nhe,Vat nho/canh duong o 37.5m tren cam05
+lo2,s01f05,p23,Car,95957e45fbb0c787a4900bff5ec1a036ae34fc434ee620de5edd202c0b9e6be6,P1,OK,,Xe bac sau ego (npts=447) om khit cam09
+lo2,s01f44,p19,Cyclist,95957e45fbb0c787a4900bff5ec1a036ae34fc434ee620de5edd202c0b9e6be6,P1,OK,,"Xe may dien tren cam07 (npts=374), yaw=21 deg dung huong"
+lo2,s01f44,p23,Cyclist,95957e45fbb0c787a4900bff5ec1a036ae34fc434ee620de5edd202c0b9e6be6,P1,OK,,"Xe dap xanh tren cam08, yaw=356 deg dung huong"
+lo2,s03f33,p11,Cyclist,95957e45fbb0c787a4900bff5ec1a036ae34fc434ee620de5edd202c0b9e6be6,P1,E3,nhe,Chieu cao 1.15m thap hon nguong 1.4m (35.1m)
+lo2,s05f28,p3,Cyclist,95957e45fbb0c787a4900bff5ec1a036ae34fc434ee620de5edd202c0b9e6be6,P1,E4,chinh,Gan nham Cyclist len phan duoi xe con den (cam05)
+lo2,s05f28,p28,Cyclist,95957e45fbb0c787a4900bff5ec1a036ae34fc434ee620de5edd202c0b9e6be6,P1,OK,,"Xe may xanh tren cam09, yaw=347 deg dung huong"
+lo3,s01f33,p8,Car,7f44a7aa234d8f1a7c6dd9ee599e50c81ce70a068da530a692f1af867742dc81,P1,E6,nang,"Box ma tren noc xe ego (r=1.2m), loi model PP"
+lo3,s01f33,p20,Car,7f44a7aa234d8f1a7c6dd9ee599e50c81ce70a068da530a692f1af867742dc81,P1,E6,chinh,Box ma tren chau cay/via he cam07
+lo3,s03f14,p20,Car,7f44a7aa234d8f1a7c6dd9ee599e50c81ce70a068da530a692f1af867742dc81,P1,OK,,"Sedan do cam09 om khit than xe, b-gz=-0.08"
+lo3,s05f12,p15,Car,7f44a7aa234d8f1a7c6dd9ee599e50c81ce70a068da530a692f1af867742dc81,P1,OK,,"Sedan bac phia truoc cam03, toa do va huong dung"
+lo3,s05f12,p17,Cyclist,7f44a7aa234d8f1a7c6dd9ee599e50c81ce70a068da530a692f1af867742dc81,P1,OK,,"Xe may qua nga tu cam06 sau sua L-YAW, yaw=128 deg dung huong"
+lo3,s05f12,p21,Car,7f44a7aa234d8f1a7c6dd9ee599e50c81ce70a068da530a692f1af867742dc81,P1,OK,,Xe o xa 47.9m cam09 khop huong 180 deg
+lo3,s05f24,p11,Car,7f44a7aa234d8f1a7c6dd9ee599e50c81ce70a068da530a692f1af867742dc81,P1,OK,,"Sedan den cam05 (npts=509) om khit, b-gz=0.11"
+lo3,s05f24,p15,Car,7f44a7aa234d8f1a7c6dd9ee599e50c81ce70a068da530a692f1af867742dc81,P1,E6,chinh,Hang xe dap dung ven duong bi gom thanh 1 box Car
+lo4,s02f06,p11,Car,1085591454783819e4159d6bcaeeb8ae3438846aac6b777f5d35b676bf327dc7,P1,OK,,Audi trang cam09 sau sua L-SIZE (4.36x1.90x1.49 m) om khit
+lo4,s02f27,p13,Car,1085591454783819e4159d6bcaeeb8ae3438846aac6b777f5d35b676bf327dc7,P1,E6,nhe,Box ma tren bien quang cao/hang rao o 41.9m
+lo4,s02f27,p19,Car,1085591454783819e4159d6bcaeeb8ae3438846aac6b777f5d35b676bf327dc7,P1,OK,,Xe ben canh ego cam05 sau scale khop chieu dai
+lo4,s03f52,p2,Car,1085591454783819e4159d6bcaeeb8ae3438846aac6b777f5d35b676bf327dc7,P1,OK,,Mercedes den cam03 sau scale (3.84x1.71x1.53 m) dung Bang 4.3
+lo4,s03f52,p29,Car,1085591454783819e4159d6bcaeeb8ae3438846aac6b777f5d35b676bf327dc7,P1,E4,chinh,Xe buyt o 46.2m bi gan nhan Car (PP 3-class khong co Bus)
+lo4,s04f07,p9,Car,1085591454783819e4159d6bcaeeb8ae3438846aac6b777f5d35b676bf327dc7,P1,OK,,MPV bac cam09 sau scale khop kich thuoc va day b-gz=0.11
+lo4,s04f07,p23,Cyclist,1085591454783819e4159d6bcaeeb8ae3438846aac6b777f5d35b676bf327dc7,P1,E6,chinh,Box ma tren hang rao/bui cay cam05
+lo4,s05f09,p7,Cyclist,1085591454783819e4159d6bcaeeb8ae3438846aac6b777f5d35b676bf327dc7,P1,E6,nhe,Box ma tren bui cay o 32.8m
+lo4,s05f09,p13,Car,1085591454783819e4159d6bcaeeb8ae3438846aac6b777f5d35b676bf327dc7,P1,OK,,"Audi den cam06 (npts=1200, 4.67x1.77x1.43 m) khop hoan toan"
+lo4,s05f09,p16,Car,1085591454783819e4159d6bcaeeb8ae3438846aac6b777f5d35b676bf327dc7,P1,OK,,SUV trang o 40.1m cam07 khop vi tri va kich thuoc
+lo5,s01f18,p16,Car,2f078c946466f279fbb2a495ed8d2ae1e55df723ea544c1c4b3b7c1e44123b96,P1,E6,nang,"Box ma tren noc xe ego (r=1.3m), loi model PP"
+lo5,s01f18,p21,Pedestrian,2f078c946466f279fbb2a495ed8d2ae1e55df723ea544c1c4b3b7c1e44123b96,P1,E6,chinh,"Box ma tren than cay xanh via he cam01, b-gz=0.74"
+lo5,s01f40,p33,Cyclist,2f078c946466f279fbb2a495ed8d2ae1e55df723ea544c1c4b3b7c1e44123b96,P1,E4,nhe,Nhom nguoi di bo canh goc cay bi gom thanh Cyclist
+lo5,s02f33,p24,Car,2f078c946466f279fbb2a495ed8d2ae1e55df723ea544c1c4b3b7c1e44123b96,P1,E6,chinh,Box ma tren hang rao trang via he cam05
+lo5,s04f13,p6,Car,2f078c946466f279fbb2a495ed8d2ae1e55df723ea544c1c4b3b7c1e44123b96,P1,E6,nang,Box ma tren hang rao cong trinh va rao chan cam08
+lo5,s04f58,p13,Car,2f078c946466f279fbb2a495ed8d2ae1e55df723ea544c1c4b3b7c1e44123b96,P1,OK,,Xe o xa 32.5m cam06 dung vi tri va b-gz=0.07
+lo5,s05f19,p1,Car,2f078c946466f279fbb2a495ed8d2ae1e55df723ea544c1c4b3b7c1e44123b96,P1,OK,,MPV bac cam09 (npts=191) khop khung xe
+lo5,s05f19,p8,Car,2f078c946466f279fbb2a495ed8d2ae1e55df723ea544c1c4b3b7c1e44123b96,P1,OK,,Sedan trang qua duong cam01 khop kich thuoc
+lo5,s05f19,p30,Cyclist,2f078c946466f279fbb2a495ed8d2ae1e55df723ea544c1c4b3b7c1e44123b96,P1,E6,nhe,Box ma tren bui cay cam09
+lo5,s05f19,p32,Car,2f078c946466f279fbb2a495ed8d2ae1e55df723ea544c1c4b3b7c1e44123b96,P1,E6,chinh,"Box bay tren tan cay phia tren xe den, b-gz=1.55"
+lo6,s01f43,p19,Car,9bb17b1665884c76a43f3118c79b823d626d9cb779165f847f98052a5db36775,P1,OK,,"Sedan xanh cam05 sau sua L-Z (npts=2348, b-gz=0.06) bam mat duong"
+lo6,s01f56,p18,Cyclist,9bb17b1665884c76a43f3118c79b823d626d9cb779165f847f98052a5db36775,P1,E6,nhe,Box ma tren than cay via he cam09
+lo6,s01f56,p28,Car,9bb17b1665884c76a43f3118c79b823d626d9cb779165f847f98052a5db36775,P1,E6,nang,"Box ma tren noc xe ego (r=0.6m), loi model PP"
+lo6,s01f56,p37,Car,9bb17b1665884c76a43f3118c79b823d626d9cb779165f847f98052a5db36775,P1,OK,,Sedan toi mau lan trai cam06 o 36.5m dung vi tri
+lo6,s02f34,p6,Car,9bb17b1665884c76a43f3118c79b823d626d9cb779165f847f98052a5db36775,P1,E6,nhe,Box ma tren bui cay cam05
+lo6,s02f34,p25,Car,9bb17b1665884c76a43f3118c79b823d626d9cb779165f847f98052a5db36775,P1,OK,,Dau xe den phia truoc cam01 sau ha z nam dung mat duong
+lo6,s03f57,p7,Car,9bb17b1665884c76a43f3118c79b823d626d9cb779165f847f98052a5db36775,P1,OK,,Xe trang sau cot den cam07 khop vi tri
+lo6,s03f57,p23,Cyclist,9bb17b1665884c76a43f3118c79b823d626d9cb779165f847f98052a5db36775,P1,E6,chinh,Box ma tren bui cay dai phan cach cam07
+lo6,s03f57,p34,Car,9bb17b1665884c76a43f3118c79b823d626d9cb779165f847f98052a5db36775,P1,E4,chinh,Xe buyt sau bui cay cam09 bi gan nhan Car (b-gz=0.10)
+lo6,s05f41,p3,Cyclist,9bb17b1665884c76a43f3118c79b823d626d9cb779165f847f98052a5db36775,P1,E6,nhe,Box ma tren tan cay cam08
+lo6,s05f41,p16,Car,9bb17b1665884c76a43f3118c79b823d626d9cb779165f847f98052a5db36775,P1,OK,,Taxi xanh cam01 sau ha z om than xe
+lo6,s05f41,p19,Car,9bb17b1665884c76a43f3118c79b823d626d9cb779165f847f98052a5db36775,P1,OK,,Cua xe tai ben canh cam05 sau ha z dung cao do
+lo6,s05f41,p21,Car,9bb17b1665884c76a43f3118c79b823d626d9cb779165f847f98052a5db36775,P1,E6,chinh,Box ma tren bui cay cam08

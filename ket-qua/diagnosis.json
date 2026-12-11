@@ -1,0 +1,83 @@
+{
+  "group": "2A202603221",
+  "lots": {
+    "lo1": {
+      "flag": true,
+      "type": "L-XY",
+      "scope": "ALL",
+      "fix": {
+        "dx": -0.38,
+        "dy": 0.34
+      },
+      "evidence": "gain_ratio=0.530 (pts_in 18568->28411); sau --dx -0.38 --dy 0.34 tong diem trong box tang 23508->37625; soi 6 box: 3/3 box Pass 2 lech ngang, 2/2 box Pass 3 khop than xe cam06/cam07; QC 0 loi E7, chi con E6 model FP",
+      "verdict": "Release",
+      "root_cause": "quy trình",
+      "opened": 6,
+      "final_file": "lo1_fixed.json"
+    },
+    "lo2": {
+      "flag": false,
+      "type": "L-NONE",
+      "scope": "",
+      "fix": {},
+      "evidence": "khong co batch_rule_* vuot nguong (Car 4.39x1.83x1.56, b-gz=+0.079); soi 6 box: 4 OK, 1 E4 (s04f12:p17), 1 E6 ego (s05f28:p26); QC 8/9 dat hoac loi nhe",
+      "verdict": "Release",
+      "root_cause": "",
+      "opened": 6,
+      "final_file": ""
+    },
+    "lo3": {
+      "flag": true,
+      "type": "L-YAW",
+      "scope": "Cyclist",
+      "fix": {
+        "dyaw": 3.14159
+      },
+      "evidence": "Cyclist_vs_Car_8m=7/17 (0.412) va soi 3 Cyclist (s03f45:p10, s04f59:p9, s05f24:p9) deu quay nguoc 180 deg tren cam06/07/08; sau --class Cyclist --dyaw 3.14159 giam con 3/17 (0.176), 2/2 box Pass 3 dung huong; QC 0 loi E1",
+      "verdict": "Release",
+      "root_cause": "quy trình",
+      "opened": 6,
+      "final_file": "lo3_fixed.json"
+    },
+    "lo4": {
+      "flag": true,
+      "type": "L-SIZE",
+      "scope": "Car",
+      "fix": {
+        "scale_l": 1.16,
+        "scale_w": 1.16,
+        "scale_h": 1.17,
+        "keep_base": true
+      },
+      "evidence": "Car 3.54x1.49x1.27 m, 0.0% trong Bang 4.3 (n=135), E3=49; sau scale voi keep_base dat 4.11x1.72x1.49 m, in43=54.8%, E3=2, pts_car 15207->35515; QC 0 loi E3",
+      "verdict": "Release",
+      "root_cause": "quy trình",
+      "opened": 6,
+      "final_file": "lo4_fixed.json"
+    },
+    "lo5": {
+      "flag": false,
+      "type": "L-NONE",
+      "scope": "",
+      "fix": {},
+      "evidence": "khong co chi so batch_rule_* vuot nguong (Car 4.12x1.74x1.50, b-gz=+0.143, cyc_opp=0.130); cac loi E6 tren bui cay/hang rao/ego giong voi 4 lo PP khac, khong phai loi ca lo",
+      "verdict": "Release",
+      "root_cause": "",
+      "opened": 6,
+      "final_file": ""
+    },
+    "lo6": {
+      "flag": true,
+      "type": "L-Z",
+      "scope": "ALL",
+      "fix": {
+        "dz": -0.5
+      },
+      "evidence": "median(base-gz) Car=+0.518 m (n=128), Cyclist=+0.555 m (n=59), E2=135, cam05/06/07 thay moi box bay lo lung; sau --dz -0.5 ve +0.018 m va +0.055 m, E2 giam con 76, 2/2 box Pass 3 bam duong",
+      "verdict": "Release",
+      "root_cause": "cảm biến",
+      "opened": 6,
+      "final_file": "lo6_fixed.json"
+    }
+  }
+}

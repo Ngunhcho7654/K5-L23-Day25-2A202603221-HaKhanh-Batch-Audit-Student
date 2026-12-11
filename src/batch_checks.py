@@ -109,22 +109,146 @@ def rule_points(box, ctx):
 # ---- Lot rules. Each returns {"flag", "type", "evidence"}. ----
 
 def batch_rule_base(lot, ctx):
-    """Example: median box base per class against REF_BASE. Threshold 0.25 m is a placeholder."""
-    evidence, flag = {}, False
+    """Detect systematic vertical shift (L-Z) using local ground_z and REF_BASE."""
+    evidence, bad_classes = {}, []
     for cls, ref in REF_BASE.items():
-        values = [base(b) for b in lot if b["label"] == cls]
-        if len(values) < 5:
+        grp = [b for b in lot if b["label"] == cls]
+        if len(grp) < 10:
             continue
+        values = [base(b) for b in grp]
         median = round(statistics.median(values), 3)
+        bg = [base(b) - g for b in grp if (g := ctx.ground_z(b)) is not None]
+        med_bg = round(statistics.median(bg), 3) if len(bg) >= 10 else None
         evidence[f"median_base_{cls.lower()}"] = median
         evidence[f"n_{cls.lower()}"] = len(values)
-        if abs(median - ref) > 0.25:
-            flag = True
+        if med_bg is not None:
+            evidence[f"median_base_minus_ground_{cls.lower()}"] = med_bg
+        # Require both deviation from local ground and from REF_BASE to avoid slope/curb false positives.
+        ground_bad = med_bg is not None and abs(med_bg) > 0.28
+        ref_bad = abs(median - ref) > 0.25
+        if ground_bad and ref_bad:
+            bad_classes.append(cls)
             evidence[f"ref_{cls.lower()}"] = ref
+    flag = ("Car" in bad_classes) or (len(bad_classes) >= 2)
     return {"flag": flag, "type": "L-Z" if flag else "L-NONE", "evidence": evidence}
 
 
-# Add batch_rule_* for the other lot-level types you planned (L-YAW, L-SIZE, L-XY, ...).
+def batch_rule_size(lot, ctx):
+    """Detect systematic scale error (L-SIZE) against Table 4.3."""
+    evidence, flag = {}, False
+    for cls, bounds in SIZES.items():
+        grp = [b for b in lot if b["label"] == cls]
+        if len(grp) < 10:
+            continue
+        med_l = round(statistics.median(b["l"] for b in grp), 3)
+        med_w = round(statistics.median(b["w"] for b in grp), 3)
+        med_h = round(statistics.median(b["h"] for b in grp), 3)
+        inside = sum(all(low <= b[k] <= high for k, (low, high) in zip("lwh", bounds)) for b in grp)
+        rate = round(inside / len(grp), 3)
+        out_dims = sum(not (low <= val <= high) for val, (low, high) in zip((med_l, med_w, med_h), bounds))
+        evidence[f"median_lwh_{cls.lower()}"] = [med_l, med_w, med_h]
+        evidence[f"inside_4_3_{cls.lower()}"] = rate
+        evidence[f"n_{cls.lower()}"] = len(grp)
+        if rate < 0.25 and out_dims >= 2:
+            flag = True
+            evidence[f"out_dims_{cls.lower()}"] = out_dims
+    return {"flag": flag, "type": "L-SIZE" if flag else "L-NONE", "evidence": evidence}
+
+
+def batch_rule_xy_offset(lot, ctx):
+    """Detect whole-lot horizontal offset (L-XY) from points_in centroid and containment gain."""
+    samples = []
+    in_dx, in_dy = [], []
+    for b in lot:
+        if b["label"] != "Car" or not (3.0 < math.hypot(b["x"], b["y"]) < 35.0):
+            continue
+        pts_in = ctx.points_in(b)
+        if len(pts_in) >= 15:
+            in_dx.append(b["x"] - float(np.mean(pts_in[:, 0])))
+            in_dy.append(b["y"] - float(np.mean(pts_in[:, 1])))
+        pts = ctx.points(b["frame"])
+        gz = ctx.ground_z(b)
+        z_min = (gz + 0.20) if gz is not None else (base(b) + 0.20)
+        sub = pts[(pts[:, 2] >= z_min) & (pts[:, 2] <= b["z"] + b["h"] / 2 + 0.4)]
+        d2 = (sub[:, 0] - b["x"]) ** 2 + (sub[:, 1] - b["y"]) ** 2
+        sub = sub[d2 <= (b["l"] / 2 + 2.5) ** 2]
+        if len(sub) >= 15:
+            samples.append((b, sub))
+    if len(samples) < 10:
+        return {"flag": False, "type": "L-NONE", "evidence": {}}
+
+    def contained(ox, oy):
+        tot = 0
+        for b, sub in samples:
+            dx = sub[:, 0] - (b["x"] + ox)
+            dy = sub[:, 1] - (b["y"] + oy)
+            c, s = math.cos(b["yaw"]), math.sin(b["yaw"])
+            u = c * dx + s * dy
+            v = -s * dx + c * dy
+            tot += int(np.count_nonzero((np.abs(u) <= b["l"] / 2) & (np.abs(v) <= b["w"] / 2)))
+        return tot
+
+    pts_0 = contained(0.0, 0.0)
+    best_pts, best_dx, best_dy = pts_0, 0.0, 0.0
+    for ox in np.linspace(-0.8, 0.8, 9):
+        for oy in np.linspace(-0.8, 0.8, 9):
+            cnt = contained(float(ox), float(oy))
+            if cnt > best_pts:
+                best_pts, best_dx, best_dy = cnt, round(float(ox), 2), round(float(oy), 2)
+    gain = round((best_pts - pts_0) / max(1, pts_0), 3)
+    evidence = {
+        "n_car_samples": len(samples),
+        "pts_in_0": pts_0,
+        "pts_in_best": best_pts,
+        "gain_ratio": gain,
+        "suggested_dx": best_dx,
+        "suggested_dy": best_dy,
+    }
+    if in_dx:
+        evidence["median_in_offset_xy"] = [round(statistics.median(in_dx), 3), round(statistics.median(in_dy), 3)]
+    flag = gain > 0.25 and math.hypot(best_dx, best_dy) >= 0.25
+    return {"flag": flag, "type": "L-XY" if flag else "L-NONE", "evidence": evidence}
+
+
+def batch_rule_cyclist_yaw(lot, ctx):
+    """Detect flipped Cyclist headings (L-YAW) relative to nearest Car within 8 m."""
+    pairs, opp = 0, 0
+    for b in lot:
+        if b["label"] != "Cyclist":
+            continue
+        cars = [o for o in ctx.neighbors(b, 8.0) if o["label"] == "Car"]
+        if not cars:
+            continue
+        nearest = min(cars, key=lambda o: math.hypot(o["x"] - b["x"], o["y"] - b["y"]))
+        dyaw = abs(b["yaw"] - nearest["yaw"]) % math.tau
+        dyaw = min(dyaw, math.tau - dyaw)
+        pairs += 1
+        if dyaw > math.radians(135):
+            opp += 1
+    if pairs < 10:
+        return {"flag": False, "type": "L-NONE", "evidence": {}}
+    rate = round(opp / pairs, 3)
+    flag = rate > 0.38
+    return {
+        "flag": flag,
+        "type": "L-YAW" if flag else "L-NONE",
+        "evidence": {"n_pairs": pairs, "n_opposite_135": opp, "opposite_rate": rate},
+    }
+
+
+def batch_rule_error_rates(lot, ctx):
+    """Summarize E2/E3/E6 box-rule flag rates per lot (informational; never flags L-OTHER)."""
+    n = len(lot)
+    if not n:
+        return {"flag": False, "type": "L-NONE", "evidence": {}}
+    e2 = sum(bool(rule_base(b, ctx)) for b in lot)
+    e3 = sum(bool(rule_size(b, ctx)) for b in lot)
+    e6 = sum(bool(rule_points(b, ctx)) for b in lot)
+    return {
+        "flag": False,
+        "type": "L-NONE",
+        "evidence": {"n": n, "e2_rate": round(e2 / n, 3), "e3_rate": round(e3 / n, 3), "e6_rate": round(e6 / n, 3)},
+    }
 
 
 def read_lot(path):

@@ -1,0 +1,5 @@
+lot,scope,class,param,value,reason,n_boxes,before,after,rechecked
+lo1,batch,ALL,"dx,dy","-0.38,+0.34","L-XY: cum diem LiDAR va mep xe tren cam01/cam06 lech (+0.38,-0.34) m",220,"pts_all=23508; E6=18; gain_ratio=0.530","pts_all=37625; E6=5; flag=L-NONE","s01f59:p15,s03f49:p42"
+lo3,batch,Cyclist,dyaw,3.14159,"L-YAW: 7/17 Cyclist quay nguoc Car gan nhat (>135 deg) va cam06/07/08 thay mat xanh o duoi xe",38,"cyc_opp=7/17 (0.412); flag=L-YAW","cyc_opp=3/17 (0.176); flag=L-NONE","s04f59:p14,s03f14:p25"
+lo4,batch,Car,"scale_l,scale_w,scale_h,keep_base","1.16,1.16,1.17,True","L-SIZE: Car co nho ~0.86x (3.54x1.49x1.27 m), 0% trong Bang 4.3, day giu tren duong",135,"car_lwh=(3.54,1.49,1.27); in43=0.000; E3=49; pts_car=15207","car_lwh=(4.11,1.72,1.49); in43=0.548; E3=2; pts_car=35515; flag=L-NONE","s03f52:p31,s02f06:p9"
+lo6,batch,ALL,dz,-0.5,"L-Z: moi class bay lo lung +0.50 m so voi mat dat (base-gz=+0.518 Car, +0.555 Cyclist)",192,"car_bg=+0.518; cyc_bg=+0.555; E2=135; pts_all=35442","car_bg=+0.018; cyc_bg=+0.055; E2=76; pts_all=40450; flag=L-NONE","s01f43:p10,s05f41:p27"
